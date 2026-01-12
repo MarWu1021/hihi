@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- 告訴瀏覽器：這是一個 HTML5 的網頁 -->
+
+<html lang="zh-Hant">
+<!-- 整份網頁的外框；lang=zh-Hant 表示語言是繁體中文 -->
+
+<head>
+  <!-- head 放「看不到的設定」：編碼、標題、CSS -->
+
+  <meta charset="utf-8">
+  <!-- 設定文字編碼為 utf-8，才不會中文亂碼 -->
+
+  <title>荒野亂鬥（自製）</title>
+  <!-- 網頁標題：會顯示在瀏覽器分頁上 -->
+
+  <style>
+    /* style 裡面放 CSS：用來改外觀 */
+
+    body{
+      /* body 是整個頁面「看得到的區域」 */
+
+      margin: 0;
+      /* 預設瀏覽器會有邊距，設 0 就貼齊畫面 */
+
+      min-height: 100vh;
+      /* 最小高度 = 100vh（vh 是視窗高度的百分比），確保至少滿版 */
+
+      text-align: center;
+      /* 讓文字、按鈕等「行內元素」置中 */
+
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      /* 設定字型：優先 Arial，不行就微軟正黑體，再不行用一般字型 */
+
+      color: white;
+      /* 預設文字顏色白色 */
+
+      background: linear-gradient(180deg, #3b1d7a 0%, #0b0f2a 70%, #000 100%);
+      /* 背景用「漸層」：從上到下(180度)，紫→深藍→黑 */
+
+      padding-top: 50px;
+      /* 內容往下推 50px，標題不要貼最上面 */
+
+      position: relative;
+      /* 讓裡面的「絕對定位 absolute」物件以 body 當參考點 */
+
+      overflow: hidden;
+      /* 超出畫面的部分藏起來（圓形裝飾會超出邊界） */
+    }
+
+    .bubble1{
+      /* .bubble1 是 class 名稱（你在 HTML 的 div 會用到它） */
+
+      position: absolute;
+      /* 絕對定位：可以放在畫面任意位置 */
+
+      width: 220px; height: 220px;
+      /* 寬 220px，高 220px */
+
+      border-radius: 50%;
+      /* 50% 會把正方形變成圓形 */
+
+      background: rgba(255,255,255,0.08);
+      /* 半透明白色背景：rgba(紅,綠,藍,透明度) */
+
+      top: 80px; left: -60px;
+      /* 距離上方 80px，左邊 -60px（故意讓它露一部分） */
+    }
+
+    .bubble2{
+      /* 第二個圓形裝飾 */
+
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+
+      background: rgba(255, 215, 0, 0.10);
+      /* 半透明金色（255,215,0） */
+
+      bottom: -120px; right: -90px;
+      /* 放在右下角，讓它只露一部分 */
+    }
+
+    h1{
+      /* 針對 h1 標題設定外觀 */
+
+      margin: 0;
+      /* 去掉預設上下距離 */
+
+      font-size: 64px;
+      /* 字體大小 64px */
+
+      letter-spacing: 2px;
+      /* 字與字之間多 2px 間距 */
+
+      text-shadow: 0 6px 14px rgba(0,0,0,0.6);
+      /* 文字陰影：水平0、垂直6、模糊14、半透明黑 */
+    }
+
+    p{
+      /* 針對段落文字 */
+
+      margin: 12px 0 0 0;
+      /* 上 12px，右 0，下 0，左 0 */
+
+      opacity: 0.9;
+      /* 透明度 0.9（稍微淡一點） */
+    }
+
+    .btn{
+      /* 針對 class=btn 的按鈕 */
+
+      margin-top: 26px;
+      /* 按鈕與上方內容距離 26px */
+
+      padding: 14px 28px;
+      /* 內距：上下 14px、左右 28px */
+
+      font-size: 18px;
+      /* 按鈕文字大小 */
+
+      border: none;
+      /* 去掉按鈕外框線 */
+
+      border-radius: 12px;
+      /* 圓角 12px */
+
+      cursor: pointer;
+      /* 滑鼠移上去變成手指（表示可點） */
+
+      background: rgba(255,255,255,0.92);
+      /* 按鈕底色：微透明白 */
+    }
+
+    .btn:hover{
+      /* hover：滑鼠移到按鈕上時的樣子 */
+
+      background: white;
+      /* 變成純白 */
+    }
+
+    .btn:active{
+      /* active：按下去那一瞬間的樣子 */
+
+      transform: scale(0.98);
+      /* 縮小一點點，做出按下感 */
+    }
+
+    .btn + .btn{
+      /* 這表示「前面有一顆 btn 的那顆 btn」(第二顆、第三顆...) */
+
+      margin-left: 10px;
+      /* 讓按鈕之間有間距 */
+    }
+
+    
+  </style>
+</head>
+
+
+<script>
+  function goStudy(){
+    document.body.innerHTML = "<div id='full'>去讀書</div>";
+
+    document.getElementById("full").style.height = "100vh";
+    document.getElementById("full").style.display = "flex";
+    document.getElementById("full").style.justifyContent = "center";
+    document.getElementById("full").style.alignItems = "center";
+    document.getElementById("full").style.fontSize = "120px";
+    document.getElementById("full").style.fontWeight = "900";
+  }
+</script>
+
+<body>
+  <!-- body 裡放你看得到的內容 -->
+
+  <div class="bubble1"></div>
+  <!-- 一個空的 div，只是拿來顯示圓形裝飾（靠 CSS 畫出來） -->
+
+  <div class="bubble2"></div>
+  <!-- 第二個圓形裝飾 -->
+
+  <h1>荒野亂鬥</h1>
+  <!-- 主標題 -->
+
+  <p>（吳珮甄菜雞練習版）</p>
+  <!-- 副文字 -->
+
+  <button class="btn" onclick="goStudy()">開始</button>
+  <button class="btn" onclick="goStudy()">角色</button>
+  <button class="btn" onclick="goStudy()">設定</button>
+
+  
+
+</body>
+
+</html>
